@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance | School Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar">
+    <div class="brand"><h2>School Admin</h2></div>
+    <nav class="nav-menu">
+      <a href="../dashboard.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="students.html" class="nav-link"><i class="fas fa-user-graduate"></i> Students</a>
+      <a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+      <a href="attendance.html" class="nav-link active"><i class="fas fa-check-square"></i> Attendance</a>
+      <a href="exams.html" class="nav-link"><i class="fas fa-file-alt"></i> Exams</a>
+    </nav>
+    <button id="logout-btn" class="btn btn-secondary sidebar-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <h1>Attendance Module</h1>
+        <p>Record student attendance and review history for each day.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="logout-top" class="btn btn-ghost"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="panel-grid">
+        <section class="panel">
+          <div class="card-header"><h2>Mark Attendance</h2></div>
+          <form id="attendance-form" class="form-card">
+            <div class="form-inline">
+              <div class="form-group"><label for="attendance-student">Student</label><select id="attendance-student" name="student_id" required></select></div>
+              <div class="form-group"><label for="attendance-status">Status</label><select id="attendance-status" name="status" required><option value="">Select status</option><option>Present</option><option>Absent</option><option>Late</option></select></div>
+            </div>
+            <div class="form-group"><label for="attendance-date">Date</label><input id="attendance-date" name="date" type="date" required></div>
+            <button type="submit" class="btn btn-primary">Record attendance</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="card-header"><h2>Attendance History</h2></div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Student</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="attendance-table-body">
+                <tr><td colspan="4" class="empty-state">Loading attendance records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/attendance.js"></script>
+</body>
+</html>

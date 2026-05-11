@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachers | School Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar">
+    <div class="brand"><h2>School Admin</h2></div>
+    <nav class="nav-menu">
+      <a href="../dashboard.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="students.html" class="nav-link"><i class="fas fa-user-graduate"></i> Students</a>
+      <a href="teachers.html" class="nav-link active"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+      <a href="attendance.html" class="nav-link"><i class="fas fa-check-square"></i> Attendance</a>
+      <a href="exams.html" class="nav-link"><i class="fas fa-file-alt"></i> Exams</a>
+    </nav>
+    <button id="logout-btn" class="btn btn-secondary sidebar-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <h1>Teacher Management</h1>
+        <p>Manage teacher profiles and subject assignments.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="logout-top" class="btn btn-ghost"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="panel-grid">
+        <section class="panel">
+          <div class="card-header"><h2>Add / Edit Teacher</h2></div>
+          <form id="teacher-form" class="form-card">
+            <div class="form-group"><label for="teacher-name">Full name</label><input id="teacher-name" name="full_name" required></div>
+            <div class="form-group"><label for="teacher-subject">Subject</label><input id="teacher-subject" name="subject" required></div>
+            <div class="form-group"><label for="teacher-phone">Phone</label><input id="teacher-phone" name="phone" required></div>
+            <div class="form-inline">
+              <button type="submit" class="btn btn-primary">Save teacher</button>
+              <button type="button" id="cancel-teacher" class="btn btn-secondary">Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="card-header"><h2>Teacher List</h2></div>
+          <div class="table-toolbar">
+            <input type="search" id="teacher-search" placeholder="Search teachers...">
+            <span id="teacher-count" class="badge">0 records</span>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Subject</th><th>Phone</th><th>Added</th><th>Action</th></tr>
+              </thead>
+              <tbody id="teacher-table-body">
+                <tr><td colspan="5" class="empty-state">Loading teachers...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/teachers.js"></script>
+</body>
+</html>

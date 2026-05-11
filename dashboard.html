@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | School Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>School Admin</h2>
+    </div>
+    <nav class="nav-menu">
+      <a href="dashboard.html" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="pages/students.html" class="nav-link"><i class="fas fa-user-graduate"></i> Students</a>
+      <a href="pages/teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+      <a href="pages/attendance.html" class="nav-link"><i class="fas fa-check-square"></i> Attendance</a>
+      <a href="pages/exams.html" class="nav-link"><i class="fas fa-file-alt"></i> Exams</a>
+    </nav>
+    <button id="logout-btn" class="btn btn-secondary sidebar-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, administrator.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="logout-top" class="btn btn-ghost"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <section class="content-grid">
+      <div class="stat-cards">
+        <article class="card stat-card">
+          <span>Total Students</span>
+          <strong id="total-students">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Total Teachers</span>
+          <strong id="total-teachers">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Attendance Today</span>
+          <strong id="attendance-today">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Total Exams</span>
+          <strong id="total-exams">0</strong>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card recent-card">
+          <div class="card-header">
+            <h2>Recent Students</h2>
+            <span class="badge">Live</span>
+          </div>
+          <ul id="recent-students" class="recent-list">
+            <li class="empty-state">Loading recent students...</li>
+          </ul>
+        </section>
+
+        <section class="card attendance-card">
+          <div class="card-header">
+            <h2>Attendance Summary</h2>
+          </div>
+          <div class="attendance-summary">
+            <div>
+              <h3>Present</h3>
+              <p id="present-count">0</p>
+            </div>
+            <div>
+              <h3>Absent</h3>
+              <p id="absent-count">0</p>
+            </div>
+            <div>
+              <h3>Late</h3>
+              <p id="late-count">0</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
